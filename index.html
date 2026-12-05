@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Goutham foodieCalC | Restaurant POS</title>
+<style>
+:root{--bg:#111a35;--panel:#202b50;--panel2:#29365e;--purple:#8b5cf6;--pink:#c084fc;--green:#19d69b;--muted:#aab6d4;--red:#ff5d72}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 10% 0%,#39477d 0,#172344 38%,#10182f 100%);color:#f6f7ff;font-family:Inter,system-ui,Segoe UI,Arial,sans-serif;min-height:100vh}
+header{margin:18px auto 14px;max-width:1450px;padding:18px 24px;border:1px solid #ffffff18;border-radius:22px;background:linear-gradient(110deg,#554b8d,#394a78);display:flex;align-items:center;justify-content:space-between;gap:14px;box-shadow:0 14px 40px #050b1d55}
+.brand{display:flex;align-items:center;gap:12px}.logo{width:46px;height:46px;border-radius:15px;background:linear-gradient(135deg,#a78bfa,#ec4899);display:grid;place-items:center;font-size:25px}.brand h1{font-size:clamp(20px,3vw,30px);margin:0}.brand small{color:#d8dcf4;letter-spacing:2px;font-size:10px}
+.actions{display:flex;gap:9px;flex-wrap:wrap}button{border:0;cursor:pointer;color:white;font-weight:750;border-radius:12px;padding:12px 15px;background:linear-gradient(120deg,#7664ed,#a34ed0);box-shadow:0 5px 14px #0a102c55}button:hover{filter:brightness(1.12);transform:translateY(-1px)}button.secondary{background:#ffffff20;border:1px solid #ffffff20}button.danger{background:linear-gradient(120deg,#ff5368,#ef4444)}button:disabled{opacity:.4;cursor:not-allowed;transform:none}
+main{max-width:1450px;margin:auto;padding:0 18px 30px;display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:18px}.panel{background:#ffffff0c;border:1px solid #ffffff18;border-radius:22px;padding:20px;box-shadow:0 15px 40px #050b1d38;backdrop-filter:blur(12px)}
+.sectionhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:16px}.sectionhead h2{margin:0;font-size:23px}.muted{color:var(--muted);font-size:13px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 18px}.filter{padding:8px 13px;background:#ffffff12;border:1px solid #ffffff1a;border-radius:99px;font-size:12px}.filter.active{background:#8b5cf6}
+.search{width:100%;max-width:260px;background:#101a37;color:white;border:1px solid #ffffff25;border-radius:11px;padding:11px 13px;outline:none}
+.menu-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}.food{background:#ffffff12;border:1px solid #ffffff18;border-radius:18px;overflow:hidden;cursor:pointer;transition:.18s}.food:hover{transform:translateY(-4px);border-color:#b69aff}.food img{width:100%;height:145px;object-fit:cover;display:block;background:#35436b}.foodinfo{padding:12px 14px}.foodline{display:flex;justify-content:space-between;gap:8px;align-items:center}.food h3{font-size:16px;margin:0}.price{color:var(--green);font-weight:800;font-size:17px;margin-top:7px}.tag{font-size:10px;color:#c6cdec;background:#ffffff14;padding:4px 8px;border-radius:20px}
+.cart-panel{position:sticky;top:12px;height:calc(100vh - 24px);max-height:850px;display:flex;flex-direction:column}.cart-title{display:flex;justify-content:space-between;align-items:center}.cart-title h2{margin:0}.cart-items{overflow:auto;flex:1;margin:15px 0}.empty{padding:28px 10px;text-align:center;color:#b8c2dd;background:#ffffff0b;border-radius:14px}
+.cartrow{display:grid;grid-template-columns:1fr auto;gap:8px;padding:13px 0;border-bottom:1px solid #ffffff16}.cartrow strong{font-size:14px}.cartrow small{display:block;color:var(--muted);margin-top:4px}.qty{display:flex;align-items:center;gap:9px}.qty button{padding:5px 9px;border-radius:8px;background:#ffffff20}.remove{background:none!important;color:#ff8391;padding:3px 5px!important}
+.totals{background:#ffffff13;border-radius:15px;padding:15px;margin-bottom:14px}.totalrow{display:flex;justify-content:space-between;margin:8px 0;color:#dce3fa}.grand{font-size:19px;color:var(--green);font-weight:850;border-top:1px solid #ffffff20;padding-top:12px;margin-top:12px}
+.cartbuttons{display:grid;gap:9px}.cartbuttons button{width:100%}
+.modal{display:none;position:fixed;inset:0;background:#05091acc;z-index:10;align-items:center;justify-content:center;padding:18px}.modal.show{display:flex}.modalbox{background:#202b50;border:1px solid #ffffff2b;border-radius:20px;padding:22px;width:min(620px,100%);max-height:85vh;overflow:auto}.modalhead{display:flex;justify-content:space-between;align-items:center}.modalhead h2{margin:0}.close{background:#ffffff18;padding:8px 11px}.reportgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:18px 0}.stat{background:#ffffff12;padding:17px;border-radius:14px}.stat b{display:block;color:var(--green);font-size:23px;margin-top:7px}.formrow{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}.formrow input,.formrow select{width:100%;padding:11px;border:1px solid #ffffff2b;background:#121d3a;color:white;border-radius:10px}.full{width:100%}
+footer{text-align:center;color:#8997bb;font-size:12px;padding:8px 15px 24px}
+@media(max-width:980px){main{grid-template-columns:1fr}.cart-panel{position:relative;top:auto;height:auto;max-height:none;min-height:420px}.cart-items{max-height:360px}.menu-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){header{margin:10px;padding:14px;align-items:flex-start;flex-direction:column}.actions{width:100%}.actions button{flex:1;font-size:11px;padding:10px 8px}main{padding:0 10px 20px}.panel{padding:14px}.menu-grid{gap:10px}.food img{height:112px}.foodinfo{padding:10px}.food h3{font-size:14px}.price{font-size:15px}.sectionhead{align-items:flex-start;flex-direction:column}.search{max-width:none}.formrow{grid-template-columns:1fr}}
+@media print{body{background:white;color:#111}.no-print,header,main,footer,.modal{display:none!important}#printArea{display:block!important;color:#111;padding:25px;font-family:Arial}.receipt{max-width:420px;margin:auto}.receipt h2,.receipt p{text-align:center}.receipt table{width:100%;border-collapse:collapse}.receipt td{padding:7px 0;border-bottom:1px dashed #aaa}.receipt .right{text-align:right}}
+#printArea{display:none}
+</style></head>
+<body>
+<header class="no-print"><div class="brand"><div class="logo">🍽️</div><div><h1>Goutham foodieCalC</h1><small>RESTAURANT BILLING & POS</small></div></div><div class="actions"><button class="secondary" onclick="openManage()">⚙ Manage Menu</button><button class="secondary" onclick="openReports()">▥ Sales Reports</button></div></header>
+<main class="no-print">
+<section class="panel"><div class="sectionhead"><div><h2>🍴 Menu</h2><div class="muted">Tap a food item to add it to the current order</div></div><input class="search" id="search" placeholder="Search menu..." oninput="renderMenu()"></div><div class="filters" id="filters"></div><div class="menu-grid" id="menu"></div></section>
+<aside class="panel cart-panel"><div class="cart-title"><h2>🛒 Current Order</h2><span class="tag" id="itemCount">0 items</span></div><div class="cart-items" id="cart"></div><div class="totals"><div class="totalrow"><span>Subtotal</span><b id="subtotal">₹0.00</b></div><div class="totalrow"><span>Tax (0%)</span><b>₹0.00</b></div><div class="totalrow grand"><span>Total</span><b id="total">₹0.00</b></div></div><div class="cartbuttons"><button onclick="checkout()">▦ PAY NOW</button><button class="danger" onclick="clearCart()">▣ CLEAR CART</button><button onclick="invoice()">▤ GENERATE INVOICE</button></div></aside>
+</main>
+<footer class="no-print">Goutham foodieCalC · Demo POS · Orders are saved in this browser</footer>
+<div id="modal" class="modal no-print" onclick="if(event.target===this)closeModal()"><div class="modalbox"><div class="modalhead"><h2 id="modalTitle">Details</h2><button class="close" onclick="closeModal()">✕</button></div><div id="modalContent"></div></div></div>
+<div id="printArea"><div class="receipt"><h2>Goutham foodieCalC</h2><p>Restaurant Sales Invoice</p><p id="receiptMeta"></p><table id="receiptTable"></table><p id="receiptTotal"></p><p>Thank you! Visit again.</p></div></div>
+<script>
+const defaults=[
+{id:1,name:"Idly",price:30,cat:"Breakfast",img:"https://images.unsplash.com/photo-1589301760014-d929f3979?auto=format&fit=crop&w=700&q=80"},
+{id:2,name:"Dosa",price:30,cat:"Breakfast",img:"https://images.unsplash.com/photo-1668236543090-82eba5ee5976?auto=format&fit=crop&w=700&q=80"},
+{id:3,name:"Vada",price:20,cat:"Breakfast",img:"https://images.unsplash.com/photo-1606491956689-2ea866880c84?auto=format&fit=crop&w=700&q=80"},
+{id:4,name:"Chapati",price:40,cat:"Meals",img:"https://images.unsplash.com/photo-1565557623262-b51c2513a641?auto=format&fit=crop&w=700&q=80"},
+{id:5,name:"Puttu",price:15,cat:"Breakfast",img:"https://images.unsplash.com/photo-1626777552726-4a6b54c97e46?auto=format&fit=crop&w=700&q=80"},
+{id:6,name:"Poori",price:45,cat:"Breakfast",img:"https://images.unsplash.com/photo-1626132647523-66f5bf380027?auto=format&fit=crop&w=700&q=80"},
+{id:7,name:"Meals",price:90,cat:"Meals",img:"https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=700&q=80"},
+{id:8,name:"Coffee",price:20,cat:"Drinks",img:"https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=700&q=80"},
+{id:9,name:"Tea",price:15,cat:"Drinks",img:"https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&w=700&q=80"}
+];
+let menu=JSON.parse(localStorage.getItem("fc_menu")||"null")||defaults;
+let cart={},sales=JSON.parse(localStorage.getItem("fc_sales")||"[]"),category="All";
+const money=n=>"₹"+Number(n).toFixed(2);
+function save(){localStorage.setItem("fc_menu",JSON.stringify(menu));localStorage.setItem("fc_sales",JSON.stringify(sales))}
+function renderMenu(){
+ let cats=["All",...new Set(menu.map(x=>x.cat))];document.getElementById("filters").innerHTML=cats.map(c=>`<button class="filter ${category===c?'active':''}" onclick="category='${c}';renderMenu()">${c}</button>`).join("");
+ let q=document.getElementById("search").value.toLowerCase();
+ document.getElementById("menu").innerHTML=menu.filter(x=>(category==="All"||x.cat===category)&&x.name.toLowerCase().includes(q)).map(x=>`<article class="food" onclick="add(${x.id})"><img src="${x.img}" alt="${x.name}" onerror="this.src='https://placehold.co/600x400/29365e/ffffff?text=${encodeURIComponent(x.name)}'"><div class="foodinfo"><div class="foodline"><h3>${x.name}</h3><span class="tag">${x.cat}</span></div><div class="price">${money(x.price)}</div></div></article>`).join("")||'<div class="muted">No matching menu items.</div>';
+}
+function add(id){cart[id]=(cart[id]||0)+1;renderCart()}
+function change(id,n){cart[id]=(cart[id]||0)+n;if(cart[id]<=0)delete cart[id];renderCart()}
+function clearCart(){if(!Object.keys(cart).length)return;if(confirm("Are you sure you want to clear the cart?")){cart={};renderCart()}}
+function total(){return Object.entries(cart).reduce((s,[id,q])=>s+menu.find(x=>x.id==id).price*q,0)}
+function renderCart(){
+ let entries=Object.entries(cart);document.getElementById("itemCount").textContent=entries.reduce((s,[,q])=>s+q,0)+" items";
+ document.getElementById("cart").innerHTML=entries.length?entries.map(([id,q])=>{let x=menu.find(a=>a.id==id);return `<div class="cartrow"><div><strong>${x.name}</strong><small>${money(x.price)} each · ${money(x.price*q)}</small></div><div class="qty"><button onclick="change(${id},-1)">−</button><b>${q}</b><button onclick="change(${id},1)">+</button><button class="remove" onclick="change(${id},-${q})">✕</button></div></div>`}).join(""):'<div class="empty">Your cart is empty<br><small>Tap a menu item to begin</small></div>';
+ document.getElementById("subtotal").textContent=money(total());document.getElementById("total").textContent=money(total());
+}
+function invoice(){
+ if(!Object.keys(cart).length){alert("Add items before generating an invoice.");return}
+ let now=new Date();document.getElementById("receiptMeta").textContent="Invoice · "+now.toLocaleString();
+ document.getElementById("receiptTable").innerHTML=Object.entries(cart).map(([id,q])=>{let x=menu.find(a=>a.id==id);return `<tr><td>${x.name} × ${q}</td><td style="text-align:right">${money(x.price*q)}</td></tr>`}).join("");
+ document.getElementById("receiptTotal").innerHTML="<b>Total: "+money(total())+"</b>";window.print();
+}
+function checkout(){
+ if(!Object.keys(cart).length){alert("Your cart is empty.");return}
+ let amount=total();if(!confirm("Confirm demo checkout for "+money(amount)+"? This does not process a real payment."))return;
+ sales.push({date:new Date().toISOString(),items:Object.entries(cart).map(([id,q])=>({name:menu.find(x=>x.id==id).name,qty:q,price:menu.find(x=>x.id==id).price})),total:amount});
+ save();cart={};renderCart();alert("Demo order recorded successfully!");
+}
+function showModal(title,html){document.getElementById("modalTitle").textContent=title;document.getElementById("modalContent").innerHTML=html;document.getElementById("modal").classList.add("show")}
+function closeModal(){document.getElementById("modal").classList.remove("show")}
+function openManage(){
+ showModal("Manage Menu",`<p class="muted">Add a dish or update an existing item. Changes are saved in this browser.</p><div class="formrow"><input id="newName" placeholder="Food name"><input id="newPrice" type="number" min="1" placeholder="Price (₹)"></div><div class="formrow"><input id="newCat" placeholder="Category (e.g. Breakfast)"><input id="newImg" placeholder="Image URL (optional)"></div><button class="full" onclick="addMenu()">＋ Add menu item</button><hr style="border-color:#ffffff22;margin:20px 0"><div>${menu.map(x=>`<div class="cartrow"><div><b>${x.name}</b><small>${x.cat} · ${money(x.price)}</small></div><button class="danger" onclick="deleteMenu(${x.id})">Remove</button></div>`).join("")}</div>`);
+}
+function addMenu(){let name=document.getElementById("newName").value.trim(),price=Number(document.getElementById("newPrice").value),cat=document.getElementById("newCat").value.trim()||"Other",img=document.getElementById("newImg").value.trim()||"https://placehold.co/600x400/29365e/ffffff?text=Food";if(!name||price<=0){alert("Enter a food name and valid price.");return}menu.push({id:Date.now(),name,price,cat,img});save();renderMenu();openManage()}
+function deleteMenu(id){menu=menu.filter(x=>x.id!==id);delete cart[id];save();renderMenu();renderCart();openManage()}
+function openReports(){
+ let today=new Date().toDateString(),todaySales=sales.filter(s=>new Date(s.date).toDateString()===today),sum=todaySales.reduce((a,s)=>a+s.total,0);
+ let popular={};sales.forEach(s=>s.items.forEach(i=>popular[i.name]=(popular[i.name]||0)+i.qty));
+ let top=Object.entries(popular).sort((a,b)=>b[1]-a[1]).slice(0,5);
+ showModal("Sales Reports",`<div class="reportgrid"><div class="stat">Today's orders<b>${todaySales.length}</b></div><div class="stat">Today's sales<b>${money(sum)}</b></div><div class="stat">All-time orders<b>${sales.length}</b></div><div class="stat">All-time sales<b>${money(sales.reduce((a,s)=>a+s.total,0))}</b></div></div><h3>Best-selling items</h3>${top.length?top.map(([n,q])=>`<div class="cartrow"><b>${n}</b><span>${q} sold</span></div>`).join(""):'<p class="muted">No completed demo orders yet.</p>'}<h3>Recent orders</h3>${sales.slice(-8).reverse().map(s=>`<div class="cartrow"><div><b>${new Date(s.date).toLocaleString()}</b><small>${s.items.map(i=>i.name+" × "+i.qty).join(", ")}</small></div><b>${money(s.total)}</b></div>`).join("")||'<p class="muted">No orders recorded.</p>'}`);
+}
+renderMenu();renderCart();
+</script></body></html>
